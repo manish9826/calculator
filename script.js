@@ -110,9 +110,9 @@ const evaluateExpression = (expr) => {
 
     // Safety check - remove accepted characters and helpers. If anything is left, block evaluation.
     const validationStr = jsExpr
-        .replace(/[0-9.+\-*/()\s,]/g, '')
         .replace(/MathHelpers\.(sin|cos|tan|asin|acos|atan|log|ln|sqrt|pi|e|fact)/g, '')
-        .replace(/\*\*/g, '');
+        .replace(/\*\*/g, '')
+        .replace(/[0-9.+\-*/()\s,]/g, '');
 
     if (validationStr.trim() !== '') {
         throw new Error('Syntax Error');
