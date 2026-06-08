@@ -1,0 +1,863 @@
+/* ==========================================================================
+   Design System & Variable Declarations (Multi-Theme Support)
+   ========================================================================== */
+
+:root {
+    --transition-speed: 0.3s;
+    --border-radius-lg: 24px;
+    --border-radius-md: 16px;
+    --border-radius-sm: 8px;
+    --font-primary: 'Outfit', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+}
+
+/* 1. Midnight Neon (Default Theme) */
+.theme-neon-dark {
+    --bg-gradient: linear-gradient(135deg, #09070f 0%, #150f24 100%);
+    --calc-bg: rgba(21, 16, 36, 0.45);
+    --calc-border: rgba(168, 85, 247, 0.2);
+    --calc-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    --glow-color-1: rgba(168, 85, 247, 0.35); /* Purple */
+    --glow-color-2: rgba(59, 130, 246, 0.35);  /* Blue */
+    --glow-color-3: rgba(6, 182, 212, 0.25);  /* Cyan */
+    
+    --screen-bg: rgba(10, 7, 18, 0.6);
+    --screen-text: #f3f4f6;
+    --screen-meta-text: #a855f7;
+    --screen-border: rgba(168, 85, 247, 0.3);
+    
+    --btn-num-bg: rgba(255, 255, 255, 0.05);
+    --btn-num-text: #f3f4f6;
+    --btn-num-hover: rgba(255, 255, 255, 0.12);
+    --btn-num-active: rgba(255, 255, 255, 0.2);
+    
+    --btn-op-bg: rgba(59, 130, 246, 0.15);
+    --btn-op-text: #60a5fa;
+    --btn-op-hover: rgba(59, 130, 246, 0.28);
+    --btn-op-active: rgba(59, 130, 246, 0.4);
+    
+    --btn-func-bg: rgba(239, 68, 68, 0.1);
+    --btn-func-text: #f87171;
+    --btn-func-hover: rgba(239, 68, 68, 0.2);
+    --btn-func-active: rgba(239, 68, 68, 0.35);
+    
+    --btn-sci-bg: rgba(168, 85, 247, 0.1);
+    --btn-sci-text: #c084fc;
+    --btn-sci-hover: rgba(168, 85, 247, 0.22);
+    --btn-sci-active: rgba(168, 85, 247, 0.35);
+    
+    --btn-eq-bg: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
+    --btn-eq-text: #ffffff;
+    --btn-eq-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
+    
+    --history-bg: rgba(15, 11, 28, 0.95);
+    --history-item-hover: rgba(168, 85, 247, 0.15);
+}
+
+/* 2. Cyberpunk Theme */
+.theme-cyberpunk {
+    --bg-gradient: linear-gradient(135deg, #050506 0%, #0d0e12 100%);
+    --calc-bg: rgba(15, 15, 20, 0.85);
+    --calc-border: #facc15;
+    --calc-shadow: 0 20px 40px rgba(250, 204, 21, 0.15);
+    --glow-color-1: rgba(250, 204, 21, 0.2);   /* Yellow */
+    --glow-color-2: rgba(244, 63, 94, 0.25);   /* Hot Pink */
+    --glow-color-3: rgba(6, 182, 212, 0.2);    /* Cyan */
+    
+    --screen-bg: #000000;
+    --screen-text: #facc15;
+    --screen-meta-text: #06b6d4;
+    --screen-border: #06b6d4;
+    
+    --btn-num-bg: rgba(250, 204, 21, 0.03);
+    --btn-num-text: #e2e8f0;
+    --btn-num-hover: rgba(250, 204, 21, 0.1);
+    --btn-num-active: rgba(250, 204, 21, 0.2);
+    
+    --btn-op-bg: rgba(6, 182, 212, 0.1);
+    --btn-op-text: #22d3ee;
+    --btn-op-hover: rgba(6, 182, 212, 0.2);
+    --btn-op-active: rgba(6, 182, 212, 0.3);
+    
+    --btn-func-bg: rgba(244, 63, 94, 0.1);
+    --btn-func-text: #fb7185;
+    --btn-func-hover: rgba(244, 63, 94, 0.2);
+    --btn-func-active: rgba(244, 63, 94, 0.3);
+    
+    --btn-sci-bg: rgba(250, 204, 21, 0.05);
+    --btn-sci-text: #fef08a;
+    --btn-sci-hover: rgba(250, 204, 21, 0.15);
+    --btn-sci-active: rgba(250, 204, 21, 0.25);
+    
+    --btn-eq-bg: #facc15;
+    --btn-eq-text: #000000;
+    --btn-eq-shadow: 0 4px 15px rgba(250, 204, 21, 0.5);
+    
+    --history-bg: #0a0a0c;
+    --history-item-hover: rgba(6, 182, 212, 0.15);
+}
+
+/* 3. Glass Frost Theme (Light Mode) */
+.theme-glass-frost {
+    --bg-gradient: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+    --calc-bg: rgba(255, 255, 255, 0.35);
+    --calc-border: rgba(255, 255, 255, 0.6);
+    --calc-shadow: 0 30px 60px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    --glow-color-1: rgba(99, 102, 241, 0.15);  /* Indigo */
+    --glow-color-2: rgba(236, 72, 153, 0.1);   /* Pink */
+    --glow-color-3: rgba(14, 165, 233, 0.12);  /* Light Blue */
+    
+    --screen-bg: rgba(255, 255, 255, 0.55);
+    --screen-text: #1e293b;
+    --screen-meta-text: #4f46e5;
+    --screen-border: rgba(255, 255, 255, 0.8);
+    
+    --btn-num-bg: rgba(255, 255, 255, 0.4);
+    --btn-num-text: #334155;
+    --btn-num-hover: rgba(255, 255, 255, 0.65);
+    --btn-num-active: rgba(255, 255, 255, 0.8);
+    
+    --btn-op-bg: rgba(99, 102, 241, 0.1);
+    --btn-op-text: #4f46e5;
+    --btn-op-hover: rgba(99, 102, 241, 0.2);
+    --btn-op-active: rgba(99, 102, 241, 0.3);
+    
+    --btn-func-bg: rgba(244, 63, 94, 0.08);
+    --btn-func-text: #e11d48;
+    --btn-func-hover: rgba(244, 63, 94, 0.15);
+    --btn-func-active: rgba(244, 63, 94, 0.25);
+    
+    --btn-sci-bg: rgba(14, 165, 233, 0.08);
+    --btn-sci-text: #0284c7;
+    --btn-sci-hover: rgba(14, 165, 233, 0.15);
+    --btn-sci-active: rgba(14, 165, 233, 0.25);
+    
+    --btn-eq-bg: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+    --btn-eq-text: #ffffff;
+    --btn-eq-shadow: 0 10px 20px rgba(79, 70, 229, 0.25);
+    
+    --history-bg: rgba(255, 255, 255, 0.95);
+    --history-item-hover: rgba(99, 102, 241, 0.08);
+}
+
+/* 4. Sakura Breeze Theme */
+.theme-sakura {
+    --bg-gradient: linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 100%);
+    --calc-bg: rgba(253, 244, 245, 0.55);
+    --calc-border: rgba(219, 39, 119, 0.15);
+    --calc-shadow: 0 20px 40px rgba(219, 39, 119, 0.1);
+    --glow-color-1: rgba(244, 63, 94, 0.15);   /* Rose */
+    --glow-color-2: rgba(251, 191, 36, 0.1);   /* Amber */
+    --glow-color-3: rgba(236, 72, 153, 0.1);   /* Pink */
+    
+    --screen-bg: rgba(255, 255, 255, 0.6);
+    --screen-text: #4d0b2b;
+    --screen-meta-text: #db2777;
+    --screen-border: rgba(219, 39, 119, 0.2);
+    
+    --btn-num-bg: rgba(255, 255, 255, 0.4);
+    --btn-num-text: #4d0b2b;
+    --btn-num-hover: rgba(255, 255, 255, 0.7);
+    --btn-num-active: rgba(253, 224, 242, 0.6);
+    
+    --btn-op-bg: rgba(219, 39, 119, 0.08);
+    --btn-op-text: #db2777;
+    --btn-op-hover: rgba(219, 39, 119, 0.15);
+    --btn-op-active: rgba(219, 39, 119, 0.25);
+    
+    --btn-func-bg: rgba(225, 29, 72, 0.08);
+    --btn-func-text: #e11d48;
+    --btn-func-hover: rgba(225, 29, 72, 0.15);
+    --btn-func-active: rgba(225, 29, 72, 0.25);
+    
+    --btn-sci-bg: rgba(219, 39, 119, 0.05);
+    --btn-sci-text: #be185d;
+    --btn-sci-hover: rgba(219, 39, 119, 0.1);
+    --btn-sci-active: rgba(219, 39, 119, 0.2);
+    
+    --btn-eq-bg: linear-gradient(135deg, #db2777 0%, #f43f5e 100%);
+    --btn-eq-text: #ffffff;
+    --btn-eq-shadow: 0 8px 20px rgba(219, 39, 119, 0.3);
+    
+    --history-bg: rgba(253, 244, 245, 0.98);
+    --history-item-hover: rgba(219, 39, 119, 0.08);
+}
+
+
+/* ==========================================================================
+   General Reset & Body Styles
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-primary);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-gradient);
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
+    transition: background var(--transition-speed) ease;
+}
+
+/* ==========================================================================
+   Glowing Ambient Orbs
+   ========================================================================== */
+
+.bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+    pointer-events: none;
+    animation: pulse 12s infinite alternate ease-in-out;
+}
+
+.bg-glow-1 {
+    width: 450px;
+    height: 450px;
+    background: var(--glow-color-1);
+    top: -50px;
+    left: -50px;
+    transition: background var(--transition-speed) ease;
+}
+
+.bg-glow-2 {
+    width: 500px;
+    height: 500px;
+    background: var(--glow-color-2);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -3s;
+    transition: background var(--transition-speed) ease;
+}
+
+.bg-glow-3 {
+    width: 350px;
+    height: 350px;
+    background: var(--glow-color-3);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -6s;
+    transition: background var(--transition-speed) ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.7; }
+    50% { transform: scale(1.15) translate(40px, -20px); opacity: 0.9; }
+    100% { transform: scale(0.9) translate(-30px, 30px); opacity: 0.6; }
+}
+
+/* ==========================================================================
+   Calculator Wrapper
+   ========================================================================== */
+
+.calculator-container {
+    width: 100%;
+    max-width: 400px;
+    background: var(--calc-bg);
+    border: 1px solid var(--calc-border);
+    backdrop-filter: blur(25px) saturate(170%);
+    -webkit-backdrop-filter: blur(25px) saturate(170%);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--calc-shadow);
+    padding: 24px;
+    z-index: 10;
+    position: relative;
+    overflow: hidden;
+    transition: max-width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                background var(--transition-speed) ease, 
+                border var(--transition-speed) ease, 
+                box-shadow var(--transition-speed) ease;
+}
+
+/* Expands calculator structure smoothly when showing scientific keys */
+.calculator-container.sci-active {
+    max-width: 760px;
+}
+
+/* ==========================================================================
+   Calculator Header & Top Controls
+   ========================================================================== */
+
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand-logo {
+    font-size: 1.1rem;
+    color: var(--screen-meta-text);
+    animation: rotateLogo 8s linear infinite;
+}
+
+@keyframes rotateLogo {
+    100% { transform: rotate(360deg); }
+}
+
+.brand-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--screen-text);
+    opacity: 0.9;
+}
+
+.control-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--screen-text);
+    opacity: 0.65;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.icon-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Theme Dropdown styling */
+.theme-menu-container {
+    position: relative;
+}
+
+.theme-dropdown {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    background: var(--history-bg);
+    border: 1px solid var(--calc-border);
+    backdrop-filter: blur(15px);
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    width: 170px;
+    overflow: hidden;
+    z-index: 100;
+    animation: slideDown 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--screen-text);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.theme-option:hover {
+    background: var(--history-item-hover);
+}
+
+.theme-option.active {
+    font-weight: 700;
+    background: var(--history-item-hover);
+}
+
+.theme-color-preview {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.preview-neon { background: linear-gradient(135deg, #a855f7, #3b82f6); }
+.preview-cyber { background: linear-gradient(135deg, #facc15, #06b6d4); }
+.preview-frost { background: linear-gradient(135deg, #4f46e5, #06b6d4); }
+.preview-sakura { background: linear-gradient(135deg, #db2777, #f43f5e); }
+
+
+/* ==========================================================================
+   Screen Display Layout
+   ========================================================================== */
+
+.calc-screen {
+    width: 100%;
+    background: var(--screen-bg);
+    border: 1px solid var(--screen-border);
+    border-radius: var(--border-radius-md);
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 125px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.15);
+    margin-bottom: 20px;
+    transition: all var(--transition-speed) ease;
+}
+
+.screen-glass-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+}
+
+.screen-meta {
+    display: flex;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--screen-meta-text);
+    opacity: 0.8;
+}
+
+.meta-indicator {
+    padding: 2px 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius-sm);
+    letter-spacing: 1px;
+}
+
+.formula-display {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: var(--screen-text);
+    opacity: 0.5;
+    word-break: break-all;
+    word-wrap: break-word;
+    min-height: 24px;
+    margin-top: 8px;
+    line-height: 1.2;
+    overflow-y: auto;
+    max-height: 40px;
+}
+
+.output-display {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 2.3rem;
+    font-weight: 600;
+    color: var(--screen-text);
+    word-break: break-all;
+    word-wrap: break-word;
+    line-height: 1.1;
+    overflow: hidden;
+    margin-top: 5px;
+    transition: font-size 0.15s ease;
+}
+
+/* ==========================================================================
+   Interactive Settings Bar
+   ========================================================================== */
+
+.calc-settings {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.12);
+    padding: 4px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+}
+
+.pill-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--screen-text);
+    opacity: 0.6;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.pill-btn.active-pill {
+    background: var(--screen-bg);
+    color: var(--screen-text);
+    opacity: 1;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.divider {
+    width: 1px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 0 8px;
+}
+
+.text-toggle-btn {
+    border: none;
+    background: transparent;
+    color: var(--screen-meta-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.text-toggle-btn:hover {
+    opacity: 1;
+}
+
+
+/* ==========================================================================
+   Button Grid Setup
+   ========================================================================== */
+
+.buttons-grid-wrapper {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.buttons-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.sci-grid {
+    width: 0;
+    opacity: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    overflow: hidden;
+    transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+    pointer-events: none;
+}
+
+/* Expanded Grid styling when visible */
+.calculator-container.sci-active .sci-grid {
+    width: 320px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ==========================================================================
+   Custom Button Styling
+   ========================================================================== */
+
+.btn {
+    border: none;
+    outline: none;
+    border-radius: var(--border-radius-md);
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    height: 60px;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:active, .btn.active {
+    transform: scale(0.92);
+}
+
+.btn-num {
+    background: var(--btn-num-bg);
+    color: var(--btn-num-text);
+}
+.btn-num:hover {
+    background: var(--btn-num-hover);
+}
+.btn-num:active, .btn-num.active {
+    background: var(--btn-num-active);
+}
+
+.btn-op {
+    background: var(--btn-op-bg);
+    color: var(--btn-op-text);
+}
+.btn-op:hover {
+    background: var(--btn-op-hover);
+}
+.btn-op:active, .btn-op.active {
+    background: var(--btn-op-active);
+}
+
+.btn-func {
+    background: var(--btn-func-bg);
+    color: var(--btn-func-text);
+}
+.btn-func:hover {
+    background: var(--btn-func-hover);
+}
+.btn-func:active, .btn-func.active {
+    background: var(--btn-func-active);
+}
+
+.btn-sci {
+    background: var(--btn-sci-bg);
+    color: var(--btn-sci-text);
+    font-size: 0.98rem;
+}
+.btn-sci:hover {
+    background: var(--btn-sci-hover);
+}
+.btn-sci:active, .btn-sci.active {
+    background: var(--btn-sci-active);
+}
+
+.btn-eq {
+    background: var(--btn-eq-bg);
+    color: var(--btn-eq-text);
+    box-shadow: var(--btn-eq-shadow);
+}
+.btn-eq:hover {
+    filter: brightness(1.1);
+}
+.btn-eq:active, .btn-eq.active {
+    filter: brightness(0.9);
+}
+
+.btn-double {
+    grid-column: span 2;
+}
+
+sup {
+    font-size: 0.65rem;
+    vertical-align: super;
+}
+
+/* ==========================================================================
+   History Drawer (Slid-out Menu)
+   ========================================================================== */
+
+.history-drawer {
+    position: absolute;
+    top: 0;
+    right: -280px; /* Hidden by default */
+    width: 270px;
+    height: 100%;
+    background: var(--history-bg);
+    border-left: 1px solid var(--calc-border);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 50;
+    transition: right 0.35s cubic-bezier(0.77, 0, 0.175, 1);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.25);
+}
+
+.history-drawer.open {
+    right: 0;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 12px;
+}
+
+.history-header h3 {
+    color: var(--screen-text);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.text-btn {
+    border: none;
+    background: transparent;
+    color: var(--screen-meta-text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.text-btn:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.history-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-right: 4px;
+}
+
+/* Custom Scrollbar for history */
+.history-list::-webkit-scrollbar {
+    width: 4px;
+}
+.history-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+.history-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+
+.history-empty {
+    color: var(--screen-text);
+    opacity: 0.4;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+
+.history-item {
+    padding: 10px 12px;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    transition: background 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.history-item:hover {
+    background: var(--history-item-hover);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.history-item-expr {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--screen-text);
+    opacity: 0.55;
+    word-break: break-all;
+    text-align: right;
+}
+
+.history-item-res {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--screen-text);
+    text-align: right;
+}
+
+
+/* ==========================================================================
+   Footer & Accessibility Tips
+   ========================================================================== */
+
+.keyboard-tips {
+    margin-top: 30px;
+    font-size: 0.78rem;
+    color: var(--screen-text);
+    opacity: 0.45;
+    z-index: 10;
+    text-align: center;
+    max-width: 360px;
+    line-height: 1.5;
+}
+
+.keyboard-tips span {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+}
+
+
+/* ==========================================================================
+   Responsive Breakpoints & Adjustments
+   ========================================================================== */
+
+@media (max-width: 780px) {
+    .calculator-container.sci-active {
+        max-width: 400px;
+        padding-bottom: 20px;
+    }
+    
+    .calculator-container.sci-active .buttons-grid-wrapper {
+        flex-direction: column-reverse;
+        gap: 12px;
+    }
+    
+    .calculator-container.sci-active .sci-grid {
+        width: 100%;
+        grid-template-columns: repeat(5, 1fr);
+        height: auto;
+    }
+    
+    .btn-sci {
+        height: 52px;
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        padding: 10px;
+    }
+    
+    .calculator-container {
+        padding: 18px;
+    }
+    
+    .btn {
+        height: 52px;
+        font-size: 1.15rem;
+    }
+    
+    .output-display {
+        font-size: 2rem;
+    }
+}

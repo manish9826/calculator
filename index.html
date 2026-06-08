@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraCalc - Premium Glassmorphic Calculator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-neon-dark">
+    <!-- Animated Background Gradients -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <div class="calculator-container">
+        <!-- Theme Selector & Sound Toggle Top Bar -->
+        <header class="calc-header">
+            <div class="brand">
+                <span class="brand-logo">▲</span>
+                <span class="brand-name">AURA CALC</span>
+            </div>
+            
+            <div class="control-buttons">
+                <!-- Sound Toggle -->
+                <button id="sound-toggle" class="icon-btn" title="Toggle Click Sound">
+                    <svg class="sound-on-icon" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.3 16.5,13.77 16.5,12M12,4L8.5,7.5H4V16.5H8.5L12,20V4Z"/>
+                    </svg>
+                    <svg class="sound-off-icon hidden" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M12,4L8.5,7.5H4V16.5H8.5L12,20V4M19,12C19,12.94 18.8,13.82 18.46,14.64L19.97,16.15C20.62,14.91 21,13.5 21,12C21,7.72 18,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M16.5,12C16.5,10.23 15.5,8.71 14,7.97V10.18L16.45,12.63C16.48,12.43 16.5,12.22 16.5,12M4.27,3L3,4.27L7.73,9H4V16H8L12,20V13.27L16.25,17.5C15.58,18 14.84,18.41 14,18.62V20.71C15.39,20.46 16.66,19.78 17.7,18.9L20.73,21.9L22,20.63L4.27,3Z"/>
+                    </svg>
+                </button>
+                
+                <!-- History Toggle -->
+                <button id="history-toggle" class="icon-btn" title="View History">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M13.5,8H12V13L16.28,15.54L17,14.33L13.5,12.25V8M13,3A9,9 0 0,0 4,12H1L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3Z"/>
+                    </svg>
+                </button>
+
+                <!-- Theme Menu Switcher Button -->
+                <div class="theme-menu-container">
+                    <button id="theme-menu-btn" class="icon-btn" title="Change Theme">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M12,18C11.11,18 10.26,17.8 9.5,17.45C11.56,16.5 13,14.42 13,12C13,9.58 11.56,7.5 9.5,6.55C10.26,6.2 11.11,6 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z"/>
+                        </svg>
+                    </button>
+                    <div id="theme-dropdown" class="theme-dropdown hidden">
+                        <div class="theme-option active" data-theme="theme-neon-dark">
+                            <span class="theme-color-preview preview-neon"></span> Neon Dark
+                        </div>
+                        <div class="theme-option" data-theme="theme-cyberpunk">
+                            <span class="theme-color-preview preview-cyber"></span> Cyberpunk
+                        </div>
+                        <div class="theme-option" data-theme="theme-glass-frost">
+                            <span class="theme-color-preview preview-frost"></span> Glass Frost
+                        </div>
+                        <div class="theme-option" data-theme="theme-sakura">
+                            <span class="theme-color-preview preview-sakura"></span> Sakura Breeze
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Display Screen -->
+        <div class="calc-screen">
+            <div class="screen-glass-overlay"></div>
+            <!-- Mode Indicators (RAD/DEG, SCIENTIFIC) -->
+            <div class="screen-meta">
+                <span id="angle-mode" class="meta-indicator">DEG</span>
+                <span id="calc-mode-indicator" class="meta-indicator">STANDARD</span>
+            </div>
+            <!-- Formula/Equation input track -->
+            <div class="formula-display" id="formula-display"></div>
+            <!-- Large Main result output -->
+            <div class="output-display" id="output-display">0</div>
+        </div>
+
+        <!-- Mode Toggle & Quick Settings -->
+        <div class="calc-settings">
+            <button id="mode-toggle" class="pill-btn active-pill">Standard</button>
+            <button id="sci-mode-toggle" class="pill-btn">Scientific</button>
+            <div class="divider"></div>
+            <button id="angle-toggle" class="text-toggle-btn">DEG</button>
+        </div>
+
+        <!-- Buttons Layout Grid -->
+        <div class="buttons-grid-wrapper">
+            <!-- Standard Buttons Grid -->
+            <div class="buttons-grid" id="buttons-grid">
+                <!-- Row 1 -->
+                <button class="btn btn-func" data-val="C">C</button>
+                <button class="btn btn-func" data-val="backspace" title="Delete last character">
+                    <svg viewBox="0 0 24 24" style="width: 20px; height: 20px;">
+                        <path fill="currentColor" d="M22,3H7C5.9,3 5,3.9 4.3,4.7L0,12L4.3,19.3C5,20.1 5.9,21 7,21H22C23.1,21 24,20.1 24,19V5C24,3.9 23.1,3 22,3M19,15.6L17.6,17L14,13.4L10.4,17L9,15.6L12.6,12L9,8.4L10.4,7L14,10.6L17.6,7L19,8.4L15.4,12L19,15.6Z"/>
+                    </svg>
+                </button>
+                <button class="btn btn-func" data-val="%">%</button>
+                <button class="btn btn-op" data-val="/">&divide;</button>
+
+                <!-- Row 2 -->
+                <button class="btn btn-num" data-val="7">7</button>
+                <button class="btn btn-num" data-val="8">8</button>
+                <button class="btn btn-num" data-val="9">9</button>
+                <button class="btn btn-op" data-val="*">&times;</button>
+
+                <!-- Row 3 -->
+                <button class="btn btn-num" data-val="4">4</button>
+                <button class="btn btn-num" data-val="5">5</button>
+                <button class="btn btn-num" data-val="6">6</button>
+                <button class="btn btn-op" data-val="-">&minus;</button>
+
+                <!-- Row 4 -->
+                <button class="btn btn-num" data-val="1">1</button>
+                <button class="btn btn-num" data-val="2">2</button>
+                <button class="btn btn-num" data-val="3">3</button>
+                <button class="btn btn-op" data-val="+">+</button>
+
+                <!-- Row 5 -->
+                <button class="btn btn-num btn-double" data-val="0">0</button>
+                <button class="btn btn-num" data-val=".">.</button>
+                <button class="btn btn-eq" data-val="=">=</button>
+            </div>
+
+            <!-- Scientific Drawer Buttons (Hidden in basic mode, revealed in scientific mode) -->
+            <div class="sci-grid hidden" id="sci-grid">
+                <button class="btn btn-sci" data-val="sin">sin</button>
+                <button class="btn btn-sci" data-val="cos">cos</button>
+                <button class="btn btn-sci" data-val="tan">tan</button>
+                <button class="btn btn-sci" data-val="log">log</button>
+                <button class="btn btn-sci" data-val="ln">ln</button>
+
+                <button class="btn btn-sci" data-val="asin">asin</button>
+                <button class="btn btn-sci" data-val="acos">acos</button>
+                <button class="btn btn-sci" data-val="atan">atan</button>
+                <button class="btn btn-sci" data-val="sqrt">&radic;</button>
+                <button class="btn btn-sci" data-val="^">x<sup>y</sup></button>
+
+                <button class="btn btn-sci" data-val="pi">&pi;</button>
+                <button class="btn btn-sci" data-val="e">e</button>
+                <button class="btn btn-sci" data-val="fact">x!</button>
+                <button class="btn btn-sci" data-val="(">(</button>
+                <button class="btn btn-sci" data-val=")">)</button>
+            </div>
+        </div>
+
+        <!-- Slid-out History Drawer -->
+        <div id="history-drawer" class="history-drawer">
+            <div class="history-header">
+                <h3>History</h3>
+                <button id="clear-history-btn" class="text-btn">Clear All</button>
+            </div>
+            <div class="history-list" id="history-list">
+                <div class="history-empty">No calculations yet</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Overlay/Footer for Keyboard Users -->
+    <footer class="keyboard-tips">
+        <p>Keyboard support active! Press <span>Enter</span> for <span>=</span>, <span>Backsp</span> to delete, <span>Esc</span> to clear.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
